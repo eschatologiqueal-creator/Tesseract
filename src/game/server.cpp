@@ -853,19 +853,12 @@ namespace server
         int np = numclients(-1, true, false);
         np = np<3 ? 4 : (np>4 ? 2 : 3);         // spawn times are dependent on number of players
         int sec = 0;
-        switch(type)
-        {
-        }
         return sec*1000;
     }
 
     bool delayspawn(int type)
     {
-        switch(type)
-        {
-            default:
                 return false;
-        }
     }
 
     bool pickup(int i, int sender)         // server side item pickup, acknowledge first client that gets it

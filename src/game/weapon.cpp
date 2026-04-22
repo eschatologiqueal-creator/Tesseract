@@ -739,20 +739,22 @@ namespace game
                 bnc.lastyaw = yaw;
             }
             pitch = -bnc.roll;
-            const char *mdl = NULL;
-            int cull = MDL_CULL_VFC|MDL_CULL_DIST|MDL_CULL_OCCLUDED;
             float fade = 1;
-            if(bnc.lifetime < 250) fade = bnc.lifetime/250.0f;
-            switch(bnc.bouncetype)
-            {
+            if (bnc.lifetime < 250) fade = bnc.lifetime / 250.0f;
+
 #if 0
-                case BNC_GIBS: mdl = gibnames[bnc.variant]; break;
-                case BNC_DEBRIS: mdl = debrisnames[bnc.variant]; break;
-#endif
-                default: continue;
+            const char* mdl = NULL;
+            int cull = MDL_CULL_VFC | MDL_CULL_DIST | MDL_CULL_OCCLUDED;
+            switch (bnc.bouncetype)
+            {
+            case BNC_GIBS: mdl = gibnames[bnc.variant]; break;
+            case BNC_DEBRIS: mdl = debrisnames[bnc.variant]; break;
             }
-            rendermodel(mdl, ANIM_MAPMODEL|ANIM_LOOP, pos, yaw, pitch, 0, cull, NULL, NULL, 0, 0, fade);
-        }
+            rendermodel(mdl, ANIM_MAPMODEL | ANIM_LOOP, pos, yaw, pitch, 0, cull, NULL, NULL, 0, 0, fade);
+#else
+            continue;
+#endif
+          }
     }
 
     void renderprojectiles()

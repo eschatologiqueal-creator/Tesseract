@@ -1116,17 +1116,19 @@ void stoplistenserver()
 COMMAND(stoplistenserver, "");
 #endif
 
-bool serveroption(char *opt)
+bool serveroption(char* opt)
 {
-    switch(opt[1])
-    {
 #ifdef STANDALONE
-        case 'u': logoutf("Using home directory: %s", opt); sethomedir(opt+2); return true;
-        case 'k': logoutf("Adding package directory: %s", opt); addpackagedir(opt+2); return true;
-        case 'g': logoutf("Setting log file: %s", opt); setlogfile(opt+2); return true;
-#endif
-        default: return false;
+    switch (opt[1])
+    {
+    case 'u': logoutf("Using home directory: %s", opt); sethomedir(opt + 2); return true;
+    case 'k': logoutf("Adding package directory: %s", opt); addpackagedir(opt + 2); return true;
+    case 'g': logoutf("Setting log file: %s", opt); setlogfile(opt + 2); return true;
+    default: return false;
     }
+#else
+    return false;
+#endif
 }
 
 vector<const char *> gameargs;

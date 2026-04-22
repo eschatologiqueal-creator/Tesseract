@@ -1,0 +1,29 @@
+# Visual Studio user-specific
+.vs/
+*.user
+*.VC.db
+*.VC.opendb
+*.suo
+
+# Build outputs
+src/vcpp/Debug/
+src/vcpp/Debug64/
+src/vcpp/Release/
+src/vcpp/Release64/
+src/vcpp/Profile/
+src/vcpp/Profile64/
+
+bin/
+bin64/
+
+# Logs and temp files
+*.log
+*.tlog
+*.obj
+*.pch
+*.ilk
+*.pdb
+*.ipch
+*.idb
+*.exp
+*.lib
